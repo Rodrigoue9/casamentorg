@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lorem ipsum</title>
+  <desc id="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f1d4b"/>
+      <stop offset="45%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="leftGlow" cx="30%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="70%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#f5d0fe" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f5d0fe" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="420" cy="300" r="280" fill="url(#leftGlow)"/>
+  <circle cx="1120" cy="220" r="260" fill="url(#rightGlow)"/>
+  <path d="M0 710C250 620 410 620 640 700S1100 820 1600 640V900H0Z" fill="#0b1538" opacity="0.85"/>
+  <path d="M0 780C260 700 530 710 760 780S1220 920 1600 760V900H0Z" fill="#050815" opacity="0.76"/>
+  <g transform="translate(800 420)">
+    <circle cx="-54" cy="0" r="46" fill="#e9d5ff" opacity="0.88"/>
+    <circle cx="54" cy="0" r="46" fill="#93c5fd" opacity="0.88"/>
+    <path d="M-90 26c26 42 57 70 90 70s64-28 90-70" fill="none" stroke="#f4c96b" stroke-linecap="round" stroke-width="12"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lorem ipsum</title>
+  <desc id="desc">Lorem ipsum dolor sit amet.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="100%" y2="0%">
+      <stop offset="0%" stop-color="#fdf4ff"/>
+      <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="300" cy="240" rx="220" ry="150" fill="#c084fc" opacity="0.36"/>
+  <ellipse cx="840" cy="300" rx="280" ry="190" fill="#93c5fd" opacity="0.34"/>
+  <path d="M80 630c160-50 320-50 470 0s310 50 570-20" fill="none" stroke="#f4c96b" stroke-width="18" stroke-linecap="round"/>
+  <text x="84" y="790" fill="#5b21b6" font-size="64" font-family="Georgia, serif">Moment 03</text>
+</svg>

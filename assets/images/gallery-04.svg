@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lorem ipsum</title>
+  <desc id="desc">Lorem ipsum dolor sit amet.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <path d="M180 250c140-150 320-180 540 10s250 210 300 130" fill="none" stroke="#f4c96b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M180 410c180-90 370-60 520 80s250 160 320 90" fill="none" stroke="#e9d5ff" stroke-width="10" stroke-linecap="round" opacity="0.82"/>
+  <path d="M160 620c160-60 340-30 500 90s300 150 390 80" fill="none" stroke="#60a5fa" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  <text x="84" y="820" fill="#f4c96b" font-size="64" font-family="Georgia, serif">Moment 04</text>
+</svg>

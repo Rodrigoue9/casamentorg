@@ -1,0 +1,4 @@
+Add the file assets/video/wedding-bg.mp4 here.
+
+Suggested command:
+ffmpeg -i input.mp4 -an -c:v libx264 -g 1 -keyint_min 1 -preset ultrafast -crf 18 assets/video/wedding-bg.mp4

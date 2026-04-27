@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lorem ipsum</title>
+  <desc id="desc">Lorem ipsum dolor sit amet.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="100%" y2="0%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="220" cy="230" rx="200" ry="140" fill="#93c5fd" opacity="0.3"/>
+  <ellipse cx="920" cy="260" rx="260" ry="170" fill="#f5d0fe" opacity="0.28"/>
+  <path d="M100 640c150-130 290-195 420-195s260 65 580 210" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.78"/>
+  <path d="M180 710c170-80 350-60 500 40s260 120 360 80" fill="none" stroke="#f4c96b" stroke-width="12" stroke-linecap="round" opacity="0.86"/>
+  <text x="84" y="820" fill="#ffffff" font-size="64" font-family="Georgia, serif">Moment 06</text>
+</svg>
