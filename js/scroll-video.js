@@ -1,4 +1,7 @@
 const body = document.body;
+const siteLoader = document.getElementById("site-loader");
+const siteLoaderProgress = document.getElementById("site-loader-progress");
+const siteLoaderStatus = document.getElementById("site-loader-status");
 const letterIntro = document.getElementById("letter-intro");
 const letterOpenButton = document.getElementById("letter-open-button");
 const heroStage = document.getElementById("hero-stage");
@@ -30,15 +33,75 @@ let introHeroTimer = 0;
 let introFinishTimer = 0;
 let introStarted = false;
 let introCompleted = false;
+let isLoaderFinished = false;
+let loaderProgressValue = 0;
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 
+function delay(ms) {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
+}
+
 function setHeroProgress(progress) {
   const normalized = clamp(progress, 0, 1);
   body.style.setProperty("--hero-progress", normalized.toFixed(4));
-  heroProgressBar.style.width = `${normalized * 100}%`;
+
+  if (heroProgressBar) {
+    heroProgressBar.style.width = `${normalized * 100}%`;
+  }
+}
+
+function setLoaderProgress(progress, message) {
+  if (isLoaderFinished) {
+    return;
+  }
+
+  loaderProgressValue = Math.max(loaderProgressValue, clamp(progress, 0, 1));
+
+  if (siteLoaderProgress) {
+    siteLoaderProgress.style.width = `${loaderProgressValue * 100}%`;
+  }
+
+  if (message && siteLoaderStatus) {
+    siteLoaderStatus.textContent = message;
+  }
+}
+
+function waitForPageLoad() {
+  if (document.readyState === "complete") {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    window.addEventListener("load", resolve, { once: true });
+  });
+}
+
+function waitForFonts() {
+  if (!document.fonts || !document.fonts.ready) {
+    return Promise.resolve();
+  }
+
+  return document.fonts.ready.catch(() => {});
+}
+
+function finishSiteLoader() {
+  setLoaderProgress(1, "Tudo pronto.");
+  isLoaderFinished = true;
+  body.classList.remove("is-site-loading");
+  body.classList.add("is-site-loaded");
+
+  if (siteLoader) {
+    siteLoader.setAttribute("aria-hidden", "true");
+
+    window.setTimeout(() => {
+      siteLoader.hidden = true;
+    }, 720);
+  }
 }
 
 function finishLetterIntro() {
@@ -239,30 +302,58 @@ function decideHeroMode() {
 
 function setupVideo() {
   if (!heroVideo) {
-    return;
+    return Promise.resolve();
   }
 
   heroVideo.pause();
 
-  const metadataHandler = () => {
-    videoDuration = Number.isFinite(heroVideo.duration) ? heroVideo.duration : 0;
+  return new Promise((resolve) => {
+    let isSettled = false;
 
-    if (!videoDuration) {
+    const settle = () => {
+      if (isSettled) {
+        return;
+      }
+
+      isSettled = true;
+      resolve();
+    };
+
+    const metadataHandler = () => {
+      videoDuration = Number.isFinite(heroVideo.duration) ? heroVideo.duration : 0;
+
+      if (!videoDuration) {
+        useVideoFallback("Lorem ipsum dolor sit amet, consectetur adipiscing elit.");
+        settle();
+        return;
+      }
+
+      decideHeroMode();
+      settle();
+    };
+
+    const errorHandler = () => {
       useVideoFallback("Lorem ipsum dolor sit amet, consectetur adipiscing elit.");
+      settle();
+    };
+
+    heroVideo.addEventListener("loadedmetadata", metadataHandler, { once: true });
+    heroVideo.addEventListener("error", errorHandler, { once: true });
+
+    window.setTimeout(() => {
+      if (!isSettled && !videoDuration) {
+        useVideoFallback("Continuando com uma versao leve enquanto o video termina de carregar.");
+        settle();
+      }
+    }, 4800);
+
+    if (heroVideo.readyState >= 1) {
+      metadataHandler();
       return;
     }
 
-    decideHeroMode();
-  };
-
-  heroVideo.addEventListener("loadedmetadata", metadataHandler, { once: true });
-  heroVideo.addEventListener("error", () => {
-    useVideoFallback("Lorem ipsum dolor sit amet, consectetur adipiscing elit.");
+    heroVideo.load();
   });
-
-  if (heroVideo.readyState >= 1) {
-    metadataHandler();
-  }
 }
 
 function setupCountdown() {
@@ -387,12 +478,74 @@ function setupScrollReveals() {
   revealTargets.forEach((target) => observer.observe(target));
 }
 
-setupVideo();
-setupLetterIntro();
-setupCountdown();
-setupGallery();
-setupForm();
-setupScrollReveals();
+function runWhenIdle(callback) {
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(callback, { timeout: 1200 });
+    return;
+  }
+
+  window.setTimeout(callback, 0);
+}
+
+async function bootSite() {
+  body.classList.add("is-site-loading");
+  setLoaderProgress(0.12, "Preparando video e animacoes...");
+
+  const startedAt = performance.now();
+  const progressTimer = window.setInterval(() => {
+    const elapsed = performance.now() - startedAt;
+    const progress = Math.min(0.86, 0.12 + (elapsed / 4200) * 0.68);
+
+    if (progress > 0.62) {
+      setLoaderProgress(progress, "Organizando a entrada do convite...");
+      return;
+    }
+
+    if (progress > 0.34) {
+      setLoaderProgress(progress, "Ajustando fontes, imagens e video...");
+      return;
+    }
+
+    setLoaderProgress(progress);
+  }, 180);
+
+  const videoReady = setupVideo()
+    .then(() => {
+      setLoaderProgress(0.72, "Video pronto para o primeiro scroll.");
+    })
+    .catch(() => {
+      setLoaderProgress(0.62, "Preparando uma versao leve do inicio.");
+    });
+
+  const criticalReady = Promise.all([
+    waitForPageLoad().then(() => setLoaderProgress(0.42, "Estrutura do site pronta.")),
+    waitForFonts().then(() => setLoaderProgress(0.55, "Tipografia carregada.")),
+    videoReady
+  ]);
+
+  await Promise.all([
+    delay(950),
+    Promise.race([
+      criticalReady,
+      delay(5200).then(() => {
+        setLoaderProgress(0.88, "Liberando o convite sem esperar mais.");
+      })
+    ])
+  ]);
+
+  window.clearInterval(progressTimer);
+  finishSiteLoader();
+
+  window.setTimeout(setupLetterIntro, 180);
+  runWhenIdle(() => {
+    setupCountdown();
+    setupGallery();
+    setupForm();
+    setupScrollReveals();
+  });
+}
+
+bootSite();
 
 window.addEventListener("scroll", updateScrollVideo, { passive: true });
 window.addEventListener("resize", () => {
